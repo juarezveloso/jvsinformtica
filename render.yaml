@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: jvsinformatica
+    env: node
+    buildCommand: cd frontend && npm install && npm run build && cp -r dist ../public && cd ../backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /var/data/database.sqlite
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
