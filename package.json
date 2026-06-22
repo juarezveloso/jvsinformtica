@@ -1,0 +1,13 @@
+{
+  "name": "jvsinformatica",
+  "version": "1.0.0",
+  "description": "Sistema de Gestão de Manutenção - JVS Informática",
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "setup": "cd backend && npm install && cp -n .env.example .env; node src/db/migrate.js && node src/db/seed.js",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build:frontend": "cd frontend && npm run build"
+  },
+  "private": true
+}
